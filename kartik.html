@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Design & Development | A Complete Guide</title>
+<meta name="description" content="Learn everything about website design and development: responsive design, UI/UX, front-end and back-end technologies, SEO and more.">
+<style>
+  :root{
+    --bg:#16171f; --fg:#f2f1ef; --card:#201f2a; --muted:#a9a8b3;
+    --border:rgba(255,255,255,.1); --primary:#e89a55; --accent:#e5cf7d;
+  }
+  *{box-sizing:border-box; border-color:var(--border);}
+  body{margin:0; background:var(--bg); color:var(--fg);
+    font-family:"Segoe UI",Arial,sans-serif; line-height:1.6;}
+  h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",sans-serif; letter-spacing:-.02em; line-height:1.2;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  header{position:sticky; top:0; z-index:20; background:rgba(22,23,31,.85);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+  .bar{max-width:1100px; margin:0 auto; padding:0 24px; height:64px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .logo{font-weight:700; font-size:20px;}
+  .logo span{color:var(--primary);}
+  nav{display:flex; gap:4px; overflow-x:auto;}
+  nav a{padding:8px 12px; border-radius:8px; font-size:14px; color:var(--muted); white-space:nowrap;}
+  nav a:hover{color:var(--fg);}
+  nav a.active{color:var(--primary);}
+
+  .page{display:none;}
+  .page.show{display:block;}
+
+  .hero{background:radial-gradient(600px 300px at 20% 0%, rgba(232,154,85,.25), transparent 70%);}
+  .hero-in{max-width:1100px; margin:0 auto; padding:96px 24px 64px;}
+  .eyebrow{color:var(--primary); font-size:13px; font-weight:500;
+    text-transform:uppercase; letter-spacing:.2em;}
+  .hero h1{font-size:56px; margin:14px 0 0; max-width:800px;}
+  .grad{background:linear-gradient(120deg,var(--primary),var(--accent));
+    -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero p{color:var(--muted); font-size:18px; max-width:640px; margin-top:24px;}
+  .btnrow{margin-top:32px; display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{display:inline-block; padding:12px 24px; border-radius:10px; font-weight:500; cursor:pointer; border:none; font-size:15px;}
+  .btn-p{background:var(--primary); color:var(--bg);}
+  .btn-o{background:transparent; color:var(--fg); border:1px solid var(--border);}
+  .btn:hover{opacity:.88;}
+
+  section{padding:56px 0;}
+  h2{font-size:34px; margin:0 0 8px;}
+  .lead{color:var(--muted); max-width:720px;}
+  .cols2{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:32px;
+    color:var(--muted); margin-top:24px;}
+  .cols2 strong{color:var(--fg);}
+
+  .grid{display:grid; gap:20px; margin-top:32px;}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
+  .g2{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px;}
+  .card:hover{border-color:rgba(232,154,85,.5);}
+  .num{color:var(--primary); font-size:13px; margin-bottom:10px;}
+  .card h3{font-size:19px; margin:0 0 8px;}
+  .card p{margin:0; color:var(--muted); font-size:14px;}
+
+  .row{display:flex; gap:24px; align-items:flex-start; background:var(--card);
+    border:1px solid var(--border); border-radius:14px; padding:20px; margin-top:16px;}
+  .row .yr{color:var(--primary); font-weight:700; white-space:nowrap;}
+  .row p{margin:0; color:var(--muted); font-size:14px;}
+
+  ul.checks{list-style:none; padding:0; margin:24px 0 0; display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; color:var(--muted);}
+  ul.checks li::before{content:"¹3  "; color:var(--primary);}
+  ul.arrows{list-style:none; padding:0; color:var(--muted);}
+  ul.arrows li{margin-top:10px;}
+  ul.arrows li::before{content:"92  "; color:var(--primary);}
+
+  .tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .tag{border:1px solid var(--border); border-radius:999px; padding:6px 16px;
+    font-size:14px; color:var(--muted);}
+
+  details{background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:20px; margin-top:12px;}
+  summary{cursor:pointer; font-weight:600; list-style:none; display:flex;
+    justify-content:space-between; gap:16px;}
+  summary::after{content:"+"; color:var(--primary); transition:transform .2s;}
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{color:var(--muted); font-size:14px; margin:12px 0 0;}
+
+  .panel{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px;}
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:40px; margin-top:32px;}
+  .kv .k{font-size:13px; color:var(--muted);}
+  .kv .v{font-size:18px; font-weight:500; margin-bottom:16px;}
+  .note{font-size:13px; color:var(--muted);}
+  input,select,textarea{width:100%; border-radius:10px; border:1px solid var(--border);
+    background:rgba(255,255,255,.06); color:var(--fg); padding:12px 16px;
+    font-size:14px; margin-bottom:14px; font-family:inherit;}
+  input:focus,select,textarea:focus{outline:none; border-color:var(--primary);}
+  .frow{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:600px){.frow{grid-template-columns:1fr;} .hero h1{font-size:38px;}}
+  .thanks{display:none; background:rgba(232,154,85,.15); color:var(--primary);
+    padding:12px; border-radius:10px; font-size:14px; margin-bottom:14px;}
+  .thanks.show{display:block;}
+
+  .cta{text-align:center; background:var(--card); border:1px solid var(--border);
+    border-radius:18px; padding:48px 24px;}
+  .cta h2{margin-bottom:8px;}
+  .cta p{color:var(--muted); max-width:560px; margin:0 auto;}
+
+  footer{border-top:1px solid var(--border); margin-top:80px;}
+  .foot{max-width:1100px; margin:0 auto; padding:40px 24px; display:flex;
+    flex-wrap:wrap; justify-content:space-between; gap:16px; color:var(--muted); font-size:14px;}
+  .foot a{color:var(--primary);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="#" class="logo" onclick="showPage('home');return false;">Web<span>Craft</span></a>
+    <nav id="nav">
+      <a href="#home" class="active" data-page="home">Home</a>
+      <a href="#services" data-page="services">Topics</a>
+      <a href="#process" data-page="process">Process</a>
+      <a href="#learn" data-page="learn">Learn</a>
+      <a href="#faq" data-page="faq">FAQ</a>
+      <a href="#contact" data-page="contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<div class="page show" id="home">
+  <div class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">An Educational Project</p>
+      <h1>Website Design <span class="grad">& Development</span></h1>
+      <p>A complete guide to how websites are planned, designed, built and maintained — covering design principles, front-end and back-end technologies, the development process and career paths.</p>
+      <div class="btnrow">
+        <button class="btn btn-p" onclick="showPage('learn')">Start learning</button>
+        <button class="btn btn-o" onclick="showPage('services')">Explore topics</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>What is Website Design & Development?</h2>
+    <div class="cols2">
+      <p><strong>Website design</strong> is the visual and experience side: layout, colors, typography, images and how users move through the pages. Good design builds trust and makes information easy to find.</p>
+      <p><strong>Website development</strong> is the technical side: writing the code (HTML, CSS, JavaScript and back-end languages), connecting databases, payments and forms, and launching the site on a secure server.</p>
+    </div>
+    <p class="lead" style="margin-top:24px;">Together, design and development turn an idea into a working website. The two disciplines overlap constantly — a designer must understand what is possible in code, and a developer must respect the designer's intent. Modern websites are built by teams (or multi-skilled individuals) who handle both sides.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Key points of a great website</h2>
+    <div class="grid g3">
+      <div class="card"><div class="num">01</div><h3>Responsive Design</h3><p>Websites that look and work perfectly on mobiles, tablets, laptops and large screens.</p></div>
+      <div class="card"><div class="num">02</div><h3>UI / UX Design</h3><p>Clean layouts, clear navigation and user journeys that make information easy to find.</p></div>
+      <div class="card"><div class="num">03</div><h3>Fast Performance</h3><p>Optimized images, code and hosting so pages load in under 2–3 seconds.</p></div>
+      <div class="card"><div class="num">04</div><h3>SEO Friendly</h3><p>Proper structure, meta tags, speed and content so search engines can find and rank a site.</p></div>
+      <div class="card"><div class="num">05</div><h3>Secure & Reliable</h3><p>SSL certificates, secure code, backups and protection against common attacks.</p></div>
+      <div class="card"><div class="num">06</div><h3>Easy to Manage</h3><p>Content management systems so owners can update text, images and products themselves.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Main types of websites</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Static Websites</h3><p>Fixed content pages built with HTML and CSS. Fast and simple — ideal for portfolios and small informational sites.</p></div>
+      <div class="card"><h3>Dynamic Websites</h3><p>Content generated from a database — news sites, blogs and social networks that change constantly.</p></div>
+      <div class="card"><h3>E-commerce Websites</h3><p>Online stores with product catalogs, shopping carts, payment gateways and order tracking.</p></div>
+      <div class="card"><h3>Web Applications</h3><p>Interactive tools that run in the browser — email, document editors, booking systems and dashboards.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Why websites matter</h2>
+    <ul class="checks">
+      <li>Available to anyone, anywhere, 24 hours a day</li>
+      <li>Builds credibility — most people check a website before trusting a brand</li>
+      <li>Reaches audiences far beyond a local area</li>
+      <li>Shares information instantly at almost zero cost</li>
+      <li>Showcases products, services, portfolios and reviews</li>
+      <li>A core skill in today's digital economy</li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2>Want to go deeper?</h2>
+      <p>Read the full learning guide — how the web works, its history, design principles, technologies and careers.</p>
+      <button class="btn btn-p" style="margin-top:24px;" onclick="showPage('learn')">Open the Learn page</button>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TOPICS / SERVICES ================= -->
+<div class="page" id="services">
+  <div class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">Topics</p>
+      <h1>The main areas of Website Design & Development.</h1>
+      <p>From the first sketch to launch day and beyond — these are the key services and skills involved in creating a modern website.</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="grid g3">
+      <div class="card"><h3>Custom Website Design</h3><p>Unique designs built around a brand — wireframes, mockups and interactive prototypes are created before any code is written.</p></div>
+      <div class="card"><h3>Front-end Development</h3><p>Pixel-perfect, responsive interfaces using HTML5, CSS3, JavaScript, React and modern frameworks.</p></div>
+      <div class="card"><h3>Back-end Development</h3><p>Servers, databases, APIs, user logins and admin panels using Node.js, PHP, Python and cloud platforms.</p></div>
+      <div class="card"><h3>E-commerce Websites</h3><p>Online stores with product catalogs, carts, secure payment gateways (UPI, cards, wallets), and order management.</p></div>
+      <div class="card"><h3>CMS Websites</h3><p>WordPress, headless CMS and custom dashboards that let teams edit content without a developer.</p></div>
+      <div class="card"><h3>Landing Pages</h3><p>Focused single pages designed for campaigns, product launches and lead generation.</p></div>
+      <div class="card"><h3>Web Applications</h3><p>Booking systems, portals, dashboards and SaaS products that run entirely in the browser.</p></div>
+      <div class="card"><h3>Website Redesign</h3><p>Modernizing an outdated site with better design, speed, mobile support and SEO.</p></div>
+      <div class="card"><h3>SEO & Performance</h3><p>On-page SEO, Core Web Vitals optimization, schema markup and Google Search Console setup.</p></div>
+      <div class="card"><h3>Domain, Hosting & SSL</h3><p>Registering a domain, setting up fast hosting, business email and HTTPS security.</p></div>
+      <div class="card"><h3>Maintenance & Support</h3><p>Regular updates, backups, security monitoring, bug fixes and content changes after launch.</p></div>
+      <div class="card"><h3>Analytics & Integrations</h3><p>Google Analytics, WhatsApp chat, CRM, email marketing and social media integrations.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Popular technologies</h2>
+    <p class="lead" style="margin-top:12px;">These are the tools and technologies most commonly used in the industry today:</p>
+    <div class="tags">
+      <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+      <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span>
+      <span class="tag">Node.js</span><span class="tag">PHP</span><span class="tag">Python</span>
+      <span class="tag">WordPress</span><span class="tag">Shopify</span><span class="tag">MySQL</span>
+      <span class="tag">PostgreSQL</span><span class="tag">Tailwind CSS</span><span class="tag">Figma</span><span class="tag">AWS</span>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Common types of websites</h2>
+    <p class="lead" style="margin-top:12px;">Business & corporate sites, portfolios, blogs, online stores, educational & coaching sites, restaurant & hotel sites, real-estate listings, healthcare & clinic sites, NGO sites and startup product pages.</p>
+  </section>
+</div>
+
+<!-- ================= PROCESS ================= -->
+<div class="page" id="process">
+  <div class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">The Process</p>
+      <h1>How a website is built: 8 steps.</h1>
+      <p>Professional teams follow a clear process so everyone knows what is happening at each stage of the project.</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="grid g2">
+      <div class="card"><div class="num">Step 1</div><h3>Discovery & Planning</h3><p>Understand the goals, audience and competitors, then define the pages, features and timeline of the project.</p></div>
+      <div class="card"><div class="num">Step 2</div><h3>Sitemap & Wireframes</h3><p>Map out every page and sketch simple layouts to agree on structure before visual design begins.</p></div>
+      <div class="card"><div class="num">Step 3</div><h3>Visual Design</h3><p>Colors, fonts, imagery and full page mockups are created in tools like Figma, then reviewed and refined.</p></div>
+      <div class="card"><div class="num">Step 4</div><h3>Development</h3><p>The approved designs are turned into fast, responsive, clean code with all features and integrations.</p></div>
+      <div class="card"><div class="num">Step 5</div><h3>Content & SEO</h3><p>Text, images and videos are added, along with SEO titles, descriptions and optimized media.</p></div>
+      <div class="card"><div class="num">Step 6</div><h3>Testing</h3><p>The site is tested on different browsers and devices, checking speed, forms, links, security and accessibility.</p></div>
+      <div class="card"><div class="num">Step 7</div><h3>Launch</h3><p>Domain and hosting are connected, SSL is enabled, the site goes live and is submitted to search engines.</p></div>
+      <div class="card"><div class="num">Step 8</div><h3>Maintenance & Growth</h3><p>Ongoing updates, backups, analytics and improvements keep the website secure and effective.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What a web project typically needs</h2>
+    <ul class="arrows">
+      <li>A logo and brand colors (or a designer creates them)</li>
+      <li>Page content: about, services, contact details</li>
+      <li>Photos of products, team or workplace</li>
+      <li>Examples of websites the owner likes</li>
+      <li>Timely feedback at each review stage</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ================= LEARN ================= -->
+<div class="page" id="learn">
+  <div class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">Learn</p>
+      <h1>A complete guide to Website Design & Development.</h1>
+      <p>Everything a student needs to know: how websites work, the technologies behind them, design principles, history and career options.</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>How a website works</h2>
+    <div class="cols2">
+      <p>When you type a web address into your browser, the browser sends a request over the internet to a <strong>web server</strong> where the site's files are stored. The server sends back HTML, CSS and JavaScript files, and your browser renders them into the page you see — all in a fraction of a second.</p>
+      <p>Every website needs three things: a <strong>domain name</strong> (its address), <strong>hosting</strong> (a server that stores its files), and the <strong>website files themselves</strong> (code, images and content). DNS (Domain Name System) works like a phonebook, translating the domain name into the server's IP address.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Front-end vs Back-end vs Full-stack</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Front-end Development</h3><p>Everything the user sees and interacts with in the browser. Built with HTML (structure), CSS (styling) and JavaScript (interactivity), plus frameworks like React, Vue and Angular.</p></div>
+      <div class="card"><h3>Back-end Development</h3><p>The server side that users never see: databases, user accounts, payments, and business logic. Built with Node.js, PHP, Python, Java and databases like MySQL, PostgreSQL and MongoDB.</p></div>
+      <div class="card"><h3>Full-stack Development</h3><p>A developer who handles both front-end and back-end, taking a project from idea to a complete working product.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Core web technologies</h2>
+    <div class="grid g3">
+      <div class="card"><h3>HTML</h3><p>HyperText Markup Language — the skeleton of every web page: headings, paragraphs, links, images.</p></div>
+      <div class="card"><h3>CSS</h3><p>Cascading Style Sheets — controls colors, fonts, spacing, layouts and animations.</p></div>
+      <div class="card"><h3>JavaScript</h3><p>The programming language of the browser — menus, sliders, forms and dynamic content.</p></div>
+      <div class="card"><h3>Databases</h3><p>MySQL, PostgreSQL and MongoDB store content, users and orders for dynamic websites.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Principles of good web design</h2>
+    <div class="grid g3">
+      <div class="card"><div class="num">01</div><h3>Visual Hierarchy</h3><p>The most important content should stand out first — using size, color, spacing and position to guide the user's eye.</p></div>
+      <div class="card"><div class="num">02</div><h3>Consistency</h3><p>The same fonts, colors, buttons and spacing across all pages so the site feels professional and predictable.</p></div>
+      <div class="card"><div class="num">03</div><h3>Simplicity</h3><p>Fewer elements, clear messages and whitespace. A simple design loads faster and confuses nobody.</p></div>
+      <div class="card"><div class="num">04</div><h3>Contrast & Readability</h3><p>Text must be easy to read: dark text on light backgrounds, comfortable font sizes (16px+ for body text) and short line lengths.</p></div>
+      <div class="card"><div class="num">05</div><h3>Mobile-First Thinking</h3><p>Design for the smallest screen first, then scale up — because most web traffic today comes from mobile phones.</p></div>
+      <div class="card"><div class="num">06</div><h3>Accessibility</h3><p>Websites should be usable by everyone, including people with disabilities: alt text for images, keyboard navigation and sufficient color contrast.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>A short history of the web</h2>
+    <div class="row"><div class="yr">1991</div><p>Tim Berners-Lee publishes the world's first website at CERN — plain text with hyperlinks.</p></div>
+    <div class="row"><div class="yr">1994–96</div><p>CSS is introduced, separating design from content. Tables and images make pages visual.</p></div>
+    <div class="row"><div class="yr">2000s</div><p>JavaScript matures, Web 2.0 brings interactive sites like Gmail, YouTube and Facebook.</p></div>
+    <div class="row"><div class="yr">2010s</div><p>Responsive design becomes standard after the smartphone boom. HTML5 and CSS3 arrive.</p></div>
+    <div class="row"><div class="yr">2020s</div><p>Modern frameworks, AI-assisted design, progressive web apps and a focus on speed and accessibility.</p></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Careers in web design & development</h2>
+    <div class="grid g3">
+      <div class="card"><h3>UI Designer</h3><p>Designs the look of the website: colors, typography, icons and layouts, usually in tools like Figma.</p></div>
+      <div class="card"><h3>UX Designer</h3><p>Researches users and designs the overall experience: navigation, flows and ease of use.</p></div>
+      <div class="card"><h3>Front-end Developer</h3><p>Converts designs into working web pages using HTML, CSS, JavaScript and frameworks.</p></div>
+      <div class="card"><h3>Back-end Developer</h3><p>Builds servers, databases and APIs that power the website behind the scenes.</p></div>
+      <div class="card"><h3>Full-stack Developer</h3><p>Works on both front-end and back-end of a project.</p></div>
+      <div class="card"><h3>Web Designer</h3><p>A hybrid role combining visual design skills with basic front-end coding.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Useful glossary</h2>
+    <div class="grid g2">
+      <div class="card"><h3 style="color:var(--primary);">Domain</h3><p>The address of a website, e.g. www.example.com, purchased from a registrar.</p></div>
+      <div class="card"><h3 style="color:var(--primary);">Hosting</h3><p>A server where the website's files live so people can access it 24/7.</p></div>
+      <div class="card"><h3 style="color:var(--primary);">SSL / HTTPS</h3><p>Encryption that secures data between the user and the website (the padlock in the browser).</p></div>
+      <div class="card"><h3 style="color:var(--primary);">CMS</h3><p>Content Management System — software like WordPress that lets you edit a site without coding.</p></div>
+      <div class="card"><h3 style="color:var(--primary);">Responsive Design</h3><p>A layout that automatically adapts to any screen size — phone, tablet or desktop.</p></div>
+      <div class="card"><h3 style="color:var(--primary);">SEO</h3><p>Search Engine Optimization — techniques that help a website rank higher on Google.</p></div>
+      <div class="card"><h3 style="color:var(--primary);">UI / UX</h3><p>User Interface (how it looks) and User Experience (how it feels to use).</p></div>
+      <div class="card"><h3 style="color:var(--primary);">Framework</h3><p>Pre-written code libraries (React, Bootstrap, Tailwind) that speed up development.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= FAQ ================= -->
+<div class="page" id="faq">
+  <div class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">FAQ</p>
+      <h1>Frequently asked questions.</h1>
+      <p>Common questions students and beginners ask about website design and development.</p>
+    </div>
+  </div>
+
+  <section class="wrap" style="max-width:760px;">
+    <details><summary>What is the difference between web design and web development?</summary><p>Web design focuses on the look and feel — layout, colors, typography and user experience. Web development focuses on the code that makes the design work — HTML, CSS, JavaScript, servers and databases.</p></details>
+    <details><summary>Which languages should a beginner learn first?</summary><p>Start with HTML for structure, then CSS for styling, then JavaScript for interactivity. After that, explore a framework like React and a back-end language like Node.js or Python.</p></details>
+    <details><summary>How long does it take to build a website?</summary><p>A simple static site can take a few days, a business website a few weeks, and a large e-commerce site or web application several weeks to months, depending on features.</p></details>
+    <details><summary>What is responsive design?</summary><p>A design approach where one website automatically adapts its layout to any screen size — phone, tablet or desktop — using flexible grids and CSS media queries.</p></details>
+    <details><summary>What is the difference between a website and a web application?</summary><p>A website mainly presents information (pages, articles, images). A web application is interactive software in the browser — like Gmail, Google Docs or an online banking portal.</p></details>
+    <details><summary>Do I need to know coding to create a website?</summary><p>Not necessarily. CMS platforms like WordPress and website builders like Wix let you create sites without code. But coding knowledge gives you full control and is essential for custom features.</p></details>
+    <details><summary>What is a domain name and hosting?</summary><p>A domain name is the website's address (like example.com). Hosting is the server where the website's files are stored so visitors can access them anytime.</p></details>
+    <details><summary>What is SEO and why is it important?</summary><p>SEO (Search Engine Optimization) is the practice of structuring and writing a website so search engines like Google can understand and rank it. Good SEO brings free, organic visitors.</p></details>
+    <details><summary>What skills do web developers need?</summary><p>Core coding skills (HTML, CSS, JavaScript), a framework, version control (Git), problem-solving, and an understanding of design basics, accessibility and performance.</p></details>
+    <details><summary>Is web development a good career?</summary><p>Yes. Almost every organization needs a web presence, so demand for designers and developers stays strong, with options for jobs, freelancing and remote work.</p></details>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="contact">
+  <div class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">Contact Us</p>
+      <h1>Get in touch.</h1>
+      <p>Questions, suggestions or feedback about this Website Design & Development project? Send a message below.</p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="kv"><div class="k">Email</div><div class="v">hello@example.com</div></div>
+        <div class="kv"><div class="k">Phone / WhatsApp</div><div class="v">+91  </div></div>
+        <div class="kv"><div class="k">Location</div><div class="v">Your City, India</div></div>
+        <div class="kv"><div class="k">About this site</div><div class="v">A college project on Website Design & Development</div></div>
+        <p class="note">Note: the contact details shown here are sample placeholders for this educational project.</p>
+      </div>
+      <form class="panel" onsubmit="event.preventDefault(); document.getElementById('thanks').classList.add('show'); this.reset();">
+        <div id="thanks" class="thanks">Thank you! Your message has been noted.</div>
+        <div class="frow">
+          <input required placeholder="Your name">
+          <input required type="email" placeholder="Email address">
+        </div>
+        <input placeholder="Subject">
+        <select>
+          <option value="" disabled selected>Topic</option>
+          <option>Question about the content</option>
+          <option>Suggestion or feedback</option>
+          <option>Report an error</option>
+          <option>Other</option>
+        </select>
+        <textarea required rows="5" placeholder="Your message"></textarea>
+        <button class="btn btn-p" style="width:100%;" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="foot">
+    <p>© 2026 Website Design & Development project college--Sahyadri Valley College of Engineering & Technology, Rajuri 
+Devlop by(KARTIKESH,OMKAR & SAURAV) </p>
+    <a href="#contact" onclick="showPage('contact')">Contact Us →</a>
+  </div>
+</footer>
+
+<script>
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('show'); });
+    document.getElementById(id).classList.add('show');
+    document.querySelectorAll('#nav a').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-page') === id);
+    });
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('#nav a').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); showPage(a.getAttribute('data-page')); });
+  });
+</script>
+</body>
+</html>
